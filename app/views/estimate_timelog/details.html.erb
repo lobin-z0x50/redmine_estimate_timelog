@@ -28,7 +28,7 @@ already in the URI %>
 <span class="pagination"><%= pagination_links_full @entry_pages, @entry_count %></span>
 
 <% other_formats_links do |f| %>
-	<%= f.link_to 'Atom', :url => params.merge({:issue_id => @issue, :key => User.current.rss_key}).permit! %>
+	<%= f.link_to 'Atom', :url => params.merge({:issue_id => @issue, :key => User.current.atom_key}).permit! %>
 	<%= f.link_to 'CSV', :url => params.permit! %>
 <% end %>
 
@@ -37,5 +37,5 @@ already in the URI %>
 <% html_title l(:label_spent_time), l(:label_details) %>
 
 <% content_for :header_tags do %>
-    <%= auto_discovery_link_tag(:atom, {:issue_id => @issue, :format => 'atom', :key => User.current.rss_key}, :title => l(:label_spent_time)) %>
+    <%= auto_discovery_link_tag(:atom, {:issue_id => @issue, :format => 'atom', :key => User.current.atom_key}, :title => l(:label_spent_time)) %>
 <% end %>

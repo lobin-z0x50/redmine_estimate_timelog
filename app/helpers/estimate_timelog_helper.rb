@@ -107,8 +107,8 @@ module EstimateTimelogHelper
 
   def entries_to_csv(entries)
     decimal_separator = l(:general_csv_decimal_separator)
-    custom_fields = TimeEntryCustomField.find(:all)
-    export = FCSV.generate(:col_sep => l(:general_csv_separator)) do |csv|
+    custom_fields = TimeEntryCustomField.all
+    export = Redmine::Export::CSV.generate(:encoding => params[:encoding]) do |csv|
       # csv header fields
       headers = [l(:field_spent_on),
                  l(:field_user),
@@ -124,7 +124,7 @@ module EstimateTimelogHelper
       # Export custom fields
       headers += custom_fields.collect(&:name)
 
-      csv << headers.collect {|c| begin; c.to_s.encode(l(:general_csv_encoding)); rescue; c.to_s; end }
+      csv << headers.collect(&:to_s)
       # csv lines
       entries.each do |entry|
         if entry.is_a?(TimeEntry)
@@ -155,7 +155,7 @@ module EstimateTimelogHelper
         end
         fields += custom_fields.collect {|f| show_value(entry.custom_value_for(f)) }
 
-        csv << fields.collect {|c| begin; c.to_s.encode(l(:general_csv_encoding)); rescue; c.to_s; end }
+        csv << fields.collect(&:to_s)
       end
     end
     export
@@ -189,7 +189,7 @@ module EstimateTimelogHelper
   end
 
   def report_to_csv_est(criterias, issue_cols, hours)
-    export = FCSV.generate(:col_sep => l(:general_csv_separator)) do |csv|
+    export = Redmine::Export::CSV.generate(:encoding => params[:encoding]) do |csv|
       # Column headers
       headers = criterias.collect {|criteria| l(@available_criterias[criteria][:label]) }
       headers << l(:et_label_estimated_hours)
@@ -245,6 +245,6 @@ module EstimateTimelogHelper
   end
 
   def to_utf8(s)
-    begin; s.to_s.encode(l(:general_csv_encoding)); rescue; s.to_s; end
+    s.to_s  # 文字コード変換は Redmine::Export::CSV が行う
   end
 end

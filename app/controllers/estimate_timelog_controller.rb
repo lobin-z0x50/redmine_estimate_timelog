@@ -16,7 +16,6 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 class EstimateTimelogController < ApplicationController
-  unloadable
 
   menu_item :issues
   before_action :find_project, :authorize, :only => [:edit, :destroy]
@@ -291,7 +290,7 @@ class EstimateTimelogController < ApplicationController
             'project' => "#{Project.table_name}.name",
             'issue' => 'issue_id',
             'hours' => 'hours'
-        cond = ARCondition.new
+        cond = ArCondition.new
         if @project.nil?
             cond << Project.allowed_to_condition(User.current, :view_time_entries)
         elsif @issue.nil?
@@ -356,7 +355,7 @@ class EstimateTimelogController < ApplicationController
             'project' => "#{Project.table_name}.name",
             'issue' => "#{Issue.table_name}.id",
             'estimated_hours' => 'estimated_hours'
-        cond = ARCondition.new
+        cond = ArCondition.new
         if @project.nil?
             cond << Project.allowed_to_condition(User.current, :view_time_entries)
         elsif @issue.nil?
@@ -412,7 +411,7 @@ class EstimateTimelogController < ApplicationController
                   .where(cond.conditions)
                   .references(:status, :project, :assigned_to)
                   .order(sort_clause)
-                send_data(entries_to_csv(@entries).read, :type => 'text/csv; header=present', :filename => 'timelog_est.csv')
+                send_data(entries_to_csv(@entries), :type => 'text/csv; header=present', :filename => 'timelog_est.csv')
             }
         end
     end
