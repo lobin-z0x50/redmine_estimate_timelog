@@ -2,11 +2,18 @@
 
 予定／実績工数比較できるレポーティング機能を提供します。
 
-= 動作確認バージョン(estimate_timelog-0.7.0)
+= 動作確認バージョン(estimate_timelog-0.8.0)
 
-  Redmine version                4.1.1.stable
-  Ruby version                   2.6.6-p146 (2020-03-31) [x86_64-linux]
-  Rails version                  5.2.4.2
+  Redmine version                7.0.4
+  Ruby version                   4.0
+  Rails version                  8.1.4.1
+  Database                       MariaDB 11.4
+
+Redmine-7.x 系をお使いの方は
+
+0.8.x をご利用ください。
+
+(0.7.0 までの動作確認バージョン: Redmine 4.1.1 / Ruby 2.6.6 / Rails 5.2.4.2)
 
 Redmine-4.x 系をお使いの方は
 
@@ -66,6 +73,11 @@ Gemfileに以下を追加してください。
 - 「予定ベース」の場合、csv 出力できない
 
 = バージョン
+
+== version 0.8.0
+- Redmine 7.0 (Rails 8 / Ruby 4) に対応
+- Redmine 7.0 未満では動作しません (requires_redmine 7.0.0)
+- CSV 出力を Redmine::Export::CSV 経由に変更 (出力文字コードは Redmine の設定に従う)
 
 == version 0.7.0
 - Redmine 4.x系(Rails5)に対応
