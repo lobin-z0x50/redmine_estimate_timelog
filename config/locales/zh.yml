@@ -22,3 +22,8 @@ zh:
   et_label_done_ratio: 完成率
 
   et_label_all_time: 整个时期
+  et_label_date_range: "日期范围"
+  et_description_date_range_list: "从列表中选择日期范围"
+  et_description_date_range_interval: "通过开始和结束日期指定日期范围"
+  et_description_date_from: "输入开始日期"
+  et_description_date_to: "输入结束日期"

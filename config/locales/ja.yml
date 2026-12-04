@@ -22,3 +22,8 @@ ja:
   et_label_done_ratio: 進捗
 
   et_label_all_time: 全期間
+  et_label_date_range: "期間"
+  et_description_date_range_list: "リストから期間を選択"
+  et_description_date_range_interval: "開始日と終了日で期間を指定"
+  et_description_date_from: "開始日を入力"
+  et_description_date_to: "終了日を入力"

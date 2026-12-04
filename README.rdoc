@@ -2,7 +2,7 @@
 
 予定／実績工数比較できるレポーティング機能を提供します。
 
-= 動作確認バージョン(estimate_timelog-0.8.0)
+= 動作確認バージョン(estimate_timelog-0.8.1)
 
   Redmine version                7.0.4
   Ruby version                   4.0
@@ -73,6 +73,9 @@ Gemfileに以下を追加してください。
 - 「予定ベース」の場合、csv 出力できない
 
 = バージョン
+
+== version 0.8.1
+- Redmine 7 で削除された翻訳キー(label_date_range, description_date_*)をプラグイン側に追加し、「Translation missing」表示を解消
 
 == version 0.8.0
 - Redmine 7.0 (Rails 8 / Ruby 4) に対応

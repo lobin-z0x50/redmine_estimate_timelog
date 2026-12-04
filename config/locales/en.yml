@@ -1,3 +1,8 @@
 # English strings go here for Rails i18n
 en:
   my_label: "My label"
+  et_label_date_range: "Date range"
+  et_description_date_range_list: "Select a date range from the list"
+  et_description_date_range_interval: "Specify a date range by start and end dates"
+  et_description_date_from: "Enter start date"
+  et_description_date_to: "Enter end date"
